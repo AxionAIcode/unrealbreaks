@@ -1,6 +1,6 @@
 [package]
 name = "unrealbreaks"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "One interface for every AI you use: API keys, local models, or an account you are already signed in to."
 license = "MIT"

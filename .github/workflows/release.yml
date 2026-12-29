@@ -10,7 +10,7 @@ jobs:
     needs: test
     strategy:
       # the oldest Ubuntu still offered, so the Linux package runs on older systems too
-      matrix: { os: [windows-latest, macos-latest, ubuntu-22.04, ubuntu-22.04-arm] }
+      matrix: { os: [windows-latest, macos-15-intel, ubuntu-22.04, ubuntu-22.04-arm] }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     steps:

@@ -15,6 +15,8 @@ Windows 10 and 11 use the same file.
 On Windows, click **More info**, then **Run anyway**.
 On a Mac, open **System Settings**, **Privacy & Security**, and click **Open Anyway**.
 
+**What's new:** short messages stay on one line instead of breaking into pieces. Already have UnrealBreaks? Close it and install this over it. Your chats and settings stay.
+
 <details><summary>Other versions</summary>
 
 - [Windows without installing (zip)](@URL@/UnrealBreaks-@VERSION@-windows-portable.zip)

@@ -216,7 +216,7 @@ kbd { font-family: var(--mono); font-size: 11px; color: var(--muted); border: 1p
 .out { animation: outDown .35s var(--ease-out) forwards; }
 @keyframes outDown { to { opacity: 0; transform: translateY(8px) scale(.98); filter: blur(4px); } }
 
-.m-user { align-self: flex-end; max-width: 78%; padding: 11px 15px; background: var(--clay2); border: 1px solid var(--ln2);
+.m-user { align-self: flex-end; padding: 11px 15px; background: var(--clay2); border: 1px solid var(--ln2);
   border-radius: 18px 18px 6px 18px; animation: userIn .7s var(--spring) backwards; transform-origin: bottom right; }
 @keyframes userIn { from { opacity: 0; transform: translateY(40px) scale(.94); filter: blur(4px); } 40% { opacity: 1; filter: blur(0); } }
 .m-ai { display: grid; grid-template-columns: 28px 1fr; gap: 14px; animation: ubIn .5s var(--ease-out) backwards; }
@@ -684,11 +684,11 @@ input, textarea, select { font: inherit; color: inherit; }
 .dlg .cx-row { justify-content: flex-end; }
 .btn.red { background: #b9474f; color: #fff; border-color: transparent; }
 
-.u-wrap { align-self: flex-end; max-width: 100%; display: flex; flex-direction: column; align-items: flex-end; }
+.u-wrap { align-self: flex-end; max-width: 78%; display: flex; flex-direction: column; align-items: flex-end; }
 .u-wrap { position: relative; }
 .u-acts { position: absolute; top: 100%; right: 0; display: flex; gap: 2px; padding-top: 2px; white-space: nowrap; opacity: 0; transition: opacity .25s; }
 .u-wrap:hover .u-acts, .u-acts:focus-within { opacity: 1; }
-.u-edit { width: min(560px, 74vw); display: flex; flex-direction: column; gap: 8px; }
+.u-edit { width: min(560px, 74vw); max-width: 100%; display: flex; flex-direction: column; gap: 8px; }
 .u-edit .area { min-height: 80px; }
 .made { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0 8px; }
 .made .file { cursor: pointer; transition: border-color .3s; }
