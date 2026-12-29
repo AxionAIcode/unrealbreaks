@@ -1,0 +1,37 @@
+name: Release
+on:
+  push: { tags: ["v*"] }
+  workflow_dispatch: # builds the packages without a release, to try them
+permissions: { contents: read }
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+  build:
+    needs: test
+    strategy:
+      # the oldest Ubuntu still offered, so the Linux package runs on older systems too
+      matrix: { os: [windows-latest, macos-latest, ubuntu-22.04, ubuntu-22.04-arm] }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libssl-dev libdbus-1-dev
+      - if: runner.os == 'Windows'
+        run: choco install nsis -y --no-progress; ./build.ps1
+      - if: runner.os != 'Windows'
+        run: sh build.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ matrix.os }}", path: dist/, if-no-files-found: error }
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: dist, merge-multiple: true }
+      - run: |
+          cd dist && sha256sum * > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft --generate-notes *
+        env: { GH_TOKEN: "${{ github.token }}" }

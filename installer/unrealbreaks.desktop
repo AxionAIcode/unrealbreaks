@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=UnrealBreaks
+Comment=One interface for every AI you use
+Exec=unrealbreaks
+Icon=unrealbreaks
+Terminal=false
+Categories=Development;
+StartupWMClass=UnrealBreaks
