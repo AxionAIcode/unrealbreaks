@@ -29,9 +29,11 @@ jobs:
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:
+      - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
         with: { path: dist, merge-multiple: true }
       - run: |
+          sed "s#@URL@#$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME#g; s#@VERSION@#${GITHUB_REF_NAME#v}#g" .github/release-notes.md > notes.md
           cd dist && sha256sum * > SHA256SUMS.txt
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft --generate-notes *
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft --title "UnrealBreaks ${GITHUB_REF_NAME#v}" --notes-file ../notes.md --generate-notes *
         env: { GH_TOKEN: "${{ github.token }}" }
