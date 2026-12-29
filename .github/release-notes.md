@@ -1,15 +1,24 @@
-## Install
+# Install
 
-Click the one for your computer, then open the downloaded file.
+Click the blue link for your computer. When it has downloaded, open the file.
 
 | Your computer | Click to download |
 |---|---|
-| **Windows** 10 or 11 | [**Download for Windows**](@URL@/UnrealBreaks-@VERSION@-windows-setup.exe) |
-| **Mac** with macOS 11 or newer | [**Download for Mac**](@URL@/UnrealBreaks-@VERSION@-mac.dmg), then drag UnrealBreaks to Applications |
-| **Ubuntu or Debian** | [**Download for Linux**](@URL@/unrealbreaks_@VERSION@_amd64.deb) |
+| **Windows 10** | [**Download for Windows 10**](@URL@/UnrealBreaks-@VERSION@-windows-setup.exe) |
+| **Windows 11** | [**Download for Windows 11**](@URL@/UnrealBreaks-@VERSION@-windows-setup.exe) |
+| **Mac** (macOS 11 or newer) | [**Download for Mac**](@URL@/UnrealBreaks-@VERSION@-mac.dmg), then drag UnrealBreaks to Applications |
+| **Linux** (Ubuntu, Debian, Mint) | [**Download for Linux**](@URL@/unrealbreaks_@VERSION@_amd64.deb) |
+
+Windows 10 and 11 use the same file.
 
 **Seeing a warning?** The app isn't signed with a paid certificate yet, so your computer asks the first time.
 On Windows, click **More info**, then **Run anyway**.
 On a Mac, open **System Settings**, **Privacy & Security**, and click **Open Anyway**.
 
-The files under **Assets** are for other cases: `portable.zip` runs on Windows without installing, `.tar.gz` is for other Linux systems, and `arm64` is for Linux on ARM.
+<details><summary>Other versions</summary>
+
+- [Windows without installing (zip)](@URL@/UnrealBreaks-@VERSION@-windows-portable.zip)
+- [Other Linux systems (tar.gz)](@URL@/unrealbreaks-@VERSION@-linux-amd64.tar.gz)
+- Linux on ARM: [deb](@URL@/unrealbreaks_@VERSION@_arm64.deb), [tar.gz](@URL@/unrealbreaks-@VERSION@-linux-arm64.tar.gz)
+
+</details>

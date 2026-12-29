@@ -1,8 +1,8 @@
 <p align="center"><img src="installer/icon-mac.png" width="112" alt=""></p>
 <h1 align="center">UnrealBreaks</h1>
 <p align="center"><b>Bring your own AI. Watch it think.</b><br>One small app for every AI you use, as a window and in the terminal.</p>
-<p align="center"><a href="https://github.com/AxionAIcode/unrealbreaks/releases/latest"><img src="docs/install.svg" width="220" alt="Install"></a></p>
-<p align="center">Free, for Windows, Mac and Linux. Click it, pick your computer, open the file.</p>
+<p align="center"><a href="https://github.com/AxionAIcode/unrealbreaks/releases/latest"><img src="docs/install.svg" width="340" alt="Click here to install"></a></p>
+<p align="center"><b>👉 <a href="https://github.com/AxionAIcode/unrealbreaks/releases/latest">Click here to install</a></b> on Windows 10, Windows 11, Mac or Linux. It's free.<br>Pick your computer on the next page, then open the file you downloaded.</p>
 <p align="center">
 <a href="https://github.com/AxionAIcode/unrealbreaks/releases/latest"><img src="https://img.shields.io/github/v/release/AxionAIcode/unrealbreaks?color=e2b46b&label=download" alt="Latest release"></a>
 <a href="https://github.com/AxionAIcode/unrealbreaks/actions/workflows/ci.yml"><img src="https://github.com/AxionAIcode/unrealbreaks/actions/workflows/ci.yml/badge.svg" alt="Tests"></a>
@@ -60,7 +60,7 @@ Grab the file for your system from [**Releases**](https://github.com/AxionAIcode
 
 | System | File | Then |
 |---|---|---|
-| Windows 10, 11 | `…-windows-setup.exe` | Run it. No administrator rights needed. There is also a portable zip. |
+| Windows 10, 11 | `…-windows-setup.exe` | Run it. No administrator rights needed. If your Windows 10 lacks Microsoft's WebView2, setup adds it. There is also a portable zip. |
 | macOS 11 or newer | `…-mac.dmg` | Drag UnrealBreaks to Applications. For the terminal: `sudo ln -s /Applications/UnrealBreaks.app/Contents/MacOS/ub /usr/local/bin/ub` |
 | Debian 13, Ubuntu 22.04 or newer | `….deb` | `sudo apt install ./unrealbreaks_*.deb` |
 | Other Linux with WebKitGTK 4.1 | `….tar.gz` | Unpack it and run `./install.sh` |

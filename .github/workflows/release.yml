@@ -35,5 +35,7 @@ jobs:
       - run: |
           sed "s#@URL@#$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME#g; s#@VERSION@#${GITHUB_REF_NAME#v}#g" .github/release-notes.md > notes.md
           cd dist && sha256sum * > SHA256SUMS.txt
+          # already published by hand: only add or replace the files
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then gh release upload "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --clobber *; exit; fi
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft --title "UnrealBreaks ${GITHUB_REF_NAME#v}" --notes-file ../notes.md --generate-notes *
         env: { GH_TOKEN: "${{ github.token }}" }

@@ -4,6 +4,9 @@ SetCompressor /SOLID lzma
 !ifndef ENVKEY
   !define ENVKEY "Environment" ; tests point this at another key
 !endif
+!ifndef WV2
+  !define WV2 "Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}" ; tests point this at another key
+!endif
 !include "MUI2.nsh"
 !include "WinMessages.nsh"
 !include "LogicLib.nsh"
@@ -42,8 +45,27 @@ RequestExecutionLevel user
   ${EndIf}
 !macroend
 
+; Windows 10 may lack WebView2, which is part of Windows 11. Get it from Microsoft, and only run it if Microsoft signed it.
 Section
   !insertmacro CLOSED $INSTDIR
+  ReadRegStr $0 HKLM "SOFTWARE\WOW6432Node\${WV2}" "pv"
+  ${If} $0 == ""
+    ReadRegStr $0 HKCU "Software\${WV2}" "pv"
+  ${EndIf}
+  ${If} $0 == ""
+  ${OrIf} $0 == "0.0.0.0"
+    DetailPrint "Getting Microsoft WebView2. This can take a minute."
+    InitPluginsDir
+    System::Call 'kernel32::SetEnvironmentVariable(t "UB_WV2", t "$PLUGINSDIR\webview2.exe")'
+    nsExec::Exec `powershell.exe -NoProfile -Command "$$ErrorActionPreference='Stop';$$ProgressPreference='SilentlyContinue';[Net.ServicePointManager]::SecurityProtocol='Tls12';Invoke-WebRequest -UseBasicParsing 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile $$env:UB_WV2;$$s=Get-AuthenticodeSignature $$env:UB_WV2;if($$s.Status -ne 'Valid' -or $$s.SignerCertificate.Subject -notlike '*O=Microsoft Corporation*'){exit 1}"`
+    Pop $0
+    ${If} $0 == 0
+      ExecWait '"$PLUGINSDIR\webview2.exe" /silent /install' $0
+      DetailPrint "WebView2 setup finished ($0)."
+    ${Else}
+      DetailPrint "Couldn't get WebView2. UnrealBreaks will say where to find it."
+    ${EndIf}
+  ${EndIf}
   SetOutPath "$INSTDIR"
   File "${BIN}\UnrealBreaks.exe"
   File "${BIN}\ub.exe"
