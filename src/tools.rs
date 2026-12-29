@@ -66,6 +66,8 @@ fn real(abs: &Path) -> PathBuf {
 #[derive(PartialEq, Debug)]
 pub enum Need { Nothing, Edit, Run, Outside, Web }
 
+/// The user's own skills and plugins: the AI is told about them, so it may read them.
+pub fn is_extra(root: &Path, path: &str) -> bool { ["skills", "plugins"].iter().any(|d| resolve(&crate::config::home().join(d), &resolve(root, path).0.to_string_lossy()).1) }
 /// What a call needs from the user before it may run.
 pub fn need(root: &Path, name: &str, a: &Value) -> Need {
     match name {
@@ -73,7 +75,7 @@ pub fn need(root: &Path, name: &str, a: &Value) -> Need {
         "weigh_options" => Need::Nothing,
         "read_page" => Need::Web,
         // skills and plugins tell the AI to read their own files
-        "read_file" | "list_files" | "search_files" if ["skills", "plugins"].iter().any(|d| resolve(&crate::config::home().join(d), &resolve(root, text(a, "path")).0.to_string_lossy()).1) => Need::Nothing,
+        "read_file" | "list_files" | "search_files" if is_extra(root, text(a, "path")) => Need::Nothing,
         _ if !resolve(root, text(a, "path")).1 => Need::Outside,
         "write_file" | "edit_file" => Need::Edit,
         _ => Need::Nothing,

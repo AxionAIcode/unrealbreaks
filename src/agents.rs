@@ -165,7 +165,7 @@ pub fn claude(j: &Job) -> Out {
                     _ => {
                         if shown.insert(id.clone(), name.into()).is_none() { run.emit(claude_view(j.folder, &id, name, input)) }
                         let kind = match name { "Edit" | "Write" | "MultiEdit" | "NotebookEdit" if input["file_path"].as_str().is_some_and(|f| tools::resolve(j.folder, f).1) => "edit", "Bash" | "PowerShell" => "run", _ => "outside" };
-                        if run.ask(&id, kind) { json!({"behavior": "allow", "updatedInput": input}) } else { json!({"behavior": "deny", "message": "The user said no to this."}) }
+                        if (name == "Read" && input["file_path"].as_str().is_some_and(|f| tools::is_extra(j.folder, f))) || run.ask(&id, kind) { json!({"behavior": "allow", "updatedInput": input}) } else { json!({"behavior": "deny", "message": "The user said no to this."}) }
                     }
                 };
                 p.send(json!({"type": "control_response", "response": {"subtype": "success", "request_id": v["request_id"], "response": answer}}));

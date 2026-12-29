@@ -1,17 +1,60 @@
+<p align="center"><img src="installer/icon-mac.png" width="112" alt=""></p>
 <h1 align="center">UnrealBreaks</h1>
-<p align="center">One small app for all your AIs, as a window and in the terminal. Windows, macOS and Linux.</p>
+<p align="center"><b>Bring your own AI. Watch it think.</b><br>One small app for every AI you use, as a window and in the terminal.</p>
+<p align="center">
+<a href="https://github.com/AxionAIcode/unrealbreaks/releases/latest"><img src="https://img.shields.io/github/v/release/AxionAIcode/unrealbreaks?color=e2b46b&label=download" alt="Latest release"></a>
+<a href="https://github.com/AxionAIcode/unrealbreaks/actions/workflows/ci.yml"><img src="https://github.com/AxionAIcode/unrealbreaks/actions/workflows/ci.yml/badge.svg" alt="Tests"></a>
+<img src="https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-302b26" alt="Windows, macOS, Linux">
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-302b26" alt="MIT license"></a>
+</p>
 
-![A chat in which the AI breaks a bug into pieces, weighs two fixes and edits the file](docs/chat.png)
+![Opus 5.6 fixes a wrong total: it reads the files, asks before changing one line, asks before running the test, and explains what was wrong](docs/work.gif)
 
-UnrealBreaks has no AI of its own. You connect yours:
+Most AI apps show you a spinner and then an answer. This one shows you the work. Your problem breaks into pieces: what it read, the exact lines it wants to change, the command it wants to run. You say yes or no. Then it all snaps back together into one answer.
 
-- **API key and base URL**: Anthropic, OpenAI, OpenRouter, Google Gemini, DeepSeek, Z.ai, Groq, xAI, Mistral, or any address that speaks the OpenAI or Anthropic format.
-- **A model on your computer**: Ollama, LM Studio, llama.cpp.
-- **An account, without a key**: runs the Claude Code or Codex you have installed, with its own sign-in and limits. UnrealBreaks never sees the login. See [the note below](#accounts).
+And it's *your* AI. UnrealBreaks doesn't sell you a model or a subscription. Plug in what you already have:
+
+- **An API key.** Anthropic, OpenAI, OpenRouter, Google Gemini, DeepSeek, Z.ai, Groq, xAI, Mistral, or anything else that speaks the OpenAI or Anthropic format. Paste the key and the base URL, done.
+- **A model on your own computer.** Ollama, LM Studio, llama.cpp. No internet needed.
+- **An account you already have.** It can drive the Claude Code or Codex installed on your computer, with its own sign-in. UnrealBreaks never sees the login. [Read this first](#accounts).
+
+It's written in Rust, there's no Electron in it, and the Windows installer is about 1 MB. Yes, one.
+
+## The good stuff
+
+### Decide how hard it thinks
+
+Quick question? Low. Ugly bug at 2 am? Drag it to Max and let it cook. You only see the levels your model really has.
+
+![The effort picker: a gold crack with a stop for every level, and a hexagon that breaks open further as you go up](docs/effort.gif)
+
+### Teach it once, use it forever
+
+Skills are plain text files that tell the AI how you like things done. Type `/` and go. Plugins hand it real tools through MCP, and they stay off until you say so.
+
+![Turning on a plugin in settings, then starting a skill by typing a slash](docs/skills.gif)
+
+### Make it yours
+
+Six colors, four text sizes, and cracks in the background that catch the light under your pointer. Not into the moving stuff? One switch calms it all down.
+
+![The accent color changing across the whole app](docs/look.gif)
+
+<sub>All clips are the real app with Claude Opus 5.6, connected through Claude Code. No scripted replies, no speeding up.</sub>
+
+### And the rest
+
+- **You're the boss.** It asks before every edit, every command and anything outside your folder. **Plan** mode changes nothing at all. **Undo** puts back the files a reply changed (with API keys and local models).
+- **Projects.** Open any folder and keep its chats together, with its own instructions in `AGENTS.md`.
+- **Files without a project.** Ask for a file in any chat and it lands in that chat's own folder.
+- **Branch a chat** from any reply when you want to try another way.
+- **Don't wait.** Type your next message while it's still working on the last one.
+- **Web pages.** It can read one, after asking.
+- **Saved prompts**, search, pinning, export, attachments by drag and drop.
 
 ## Install
 
-Download the file for your system from this repository's **Releases**.
+Grab the file for your system from [**Releases**](https://github.com/AxionAIcode/unrealbreaks/releases/latest).
 
 | System | File | Then |
 |---|---|---|
@@ -24,21 +67,9 @@ The downloads are not signed with a paid certificate yet, so Windows and macOS w
 
 The programs take about 3 to 6 MB. The window uses the web view your system already has, so expect 170 to 280 MB of memory while it is open, like a few browser tabs. The terminal version needs a few MB.
 
-## In the window
+## Live in the terminal?
 
-- **Projects**: make a project or open any folder, and keep its chats together. The AI reads files, edits them and runs commands there.
-- **Files in any chat**: without a project, a chat puts what it makes in its own folder in Outputs. Click a file to open it, or show it in your file manager.
-- **You decide**: it asks before every edit, every command and anything outside the folder, unless you change that. **Plan** changes nothing. **Undo** puts back the files a reply changed (with API keys and local models).
-- **Effort**: choose how long the model thinks, next to the message box. You see the levels your model has, from Low to Max or Ultra.
-- **Skills**: instructions the AI reads when a task needs them. Type `/` to start one yourself. [More below](#skills-and-plugins).
-- **Plugins**: extra tools for the AI, through MCP servers.
-- **Web pages**: the AI can read a page, after asking you.
-- **Instructions**: your own for every chat, and one set per project, saved as `AGENTS.md`.
-- **Saved prompts**: type `/` to use one.
-- Branch a chat from any reply, or write your next message while the AI still works.
-- Search, pin, rename and export chats, edit your last message, drop files or folders in, change text size, color, sound and motion.
-
-## In the terminal
+Same app, same chats, same settings. It's called `ub`.
 
 ```
 ub connect             connect an AI
@@ -51,7 +82,7 @@ ub plugins             list, add, turn on or off, remove
 ub --help              everything else
 ```
 
-The window and the terminal share connections, settings and chats.
+Start something in the window, finish it over there. They share everything.
 
 ## Skills and plugins
 
@@ -90,10 +121,12 @@ Messages and files go only to the AI you pick, and to plugins you turn on when y
 
 The account option starts the official program on your computer, unchanged, and you sign in there. Whether your plan allows using it through another app is up to its provider, and that can change. Check the terms of [Anthropic](https://www.anthropic.com/legal/consumer-terms) or [OpenAI](https://openai.com/policies/) first. An API key is always the safe choice. UnrealBreaks is not affiliated with any AI provider.
 
-## Build it
+## Build it, break it, send a pull request
 
-Needs [Rust](https://rustup.rs). `.\build.ps1` on Windows, `./build.sh` on macOS and Linux. [CONTRIBUTING.md](CONTRIBUTING.md) has the details, the tests and a map of the code.
+You need [Rust](https://rustup.rs). `.\build.ps1` on Windows, `./build.sh` on macOS and Linux. The whole interface is one HTML file with no build step, so changing the look takes about a minute. [CONTRIBUTING.md](CONTRIBUTING.md) has the details, the tests and a map of the code.
+
+Found a bug or want something added? [Open an issue](https://github.com/AxionAIcode/unrealbreaks/issues). If you like it, a star helps other people find it.
 
 ## License
 
-[MIT](LICENSE). Fonts: Bricolage Grotesque and Inter, SIL Open Font License. Everything else inside: [THIRD-PARTY.txt](THIRD-PARTY.txt).
+[MIT](LICENSE), so do what you want with it. Fonts: Bricolage Grotesque and Inter, SIL Open Font License. Everything else inside: [THIRD-PARTY.txt](THIRD-PARTY.txt).
